@@ -1,0 +1,47 @@
+name: Verify footer authorisation
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR: ${{ github.event.number }}
+      RECIPIENT: ${{ github.event.pull_request.user.login }}
+    steps:
+      # pull_request_target runs on the base SHA. Explicitly report on the PR.
+      - name: Mark verification pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" -f context=mbh/credits -f state=pending
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+      - name: Fetch PR objects without checking them out
+        run: |
+          git fetch --no-tags --depth=1 origin "refs/pull/$PR/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA"
+      - name: Verify authorisation using trusted base code
+        env:
+          MBH_AUTHOR_KEY: ${{ vars.MBH_AUTHOR_KEY }}
+          MBH_DOCUMENT: ${{ vars.MBH_DOCUMENT }}
+          MBH_SIGNATURE: ${{ vars.MBH_SIGNATURE }}
+          MBH_CONFIRMED_SHA256: ${{ vars.MBH_CONFIRMED_SHA256 }}
+        run: python3 -I .github/verify-credits.py
+      - name: Report result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+        run: |
+          state=failure
+          if [ "$RESULT" = success ]; then state=success; fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" -f context=mbh/credits -f state="$state"
