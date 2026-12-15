@@ -1,0 +1,20 @@
+{
+  "name": "mbh-made-by-hak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static website for MBH (Made by HAK), Junior Company at HAK Schwaz",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o dist/styles.css --minify && node scripts/copy-fonts.mjs",
+    "watch": "tailwindcss -i src/input.css -o dist/styles.css --watch",
+    "serve": "node scripts/serve.mjs",
+    "images": "node scripts/cutout.mjs && node scripts/monogram.mjs && node scripts/monogram-alpha.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  }
+}
