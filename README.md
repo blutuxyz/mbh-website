@@ -24,6 +24,12 @@ transparent cane cut-outs (`cane-*-cut.webp`), the header monogram and favicons.
 To deploy, upload `index.html`, `404.html`, `dist/`, `js/` and `assets/`.
 `404.html` uses `<base href="/">`, so it expects the site at the domain root.
 
+### Coolify / Docker
+
+The `Dockerfile` builds the CSS and fonts with Node, then serves the static files with nginx (`nginx.conf`, port 80).
+In Coolify, create the application from this repository, set the build pack to **Dockerfile** and the port to **80**.
+Missing paths return `404.html` with a real 404 status.
+
 ## Licence
 
 Licensed to MBH under the terms in [LICENSE](LICENSE). The footer credits are a condition of the licence
