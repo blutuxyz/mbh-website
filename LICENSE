@@ -1,0 +1,94 @@
+MBH Website Licence (Attribution Required)
+Version 1.0, 2026
+
+Copyright (c) 2026 blutuxyz. All rights reserved except as granted below.
+
+1. Definitions
+
+"Software" means the source code, markup, stylesheets, scripts and build
+scripts of this website, including the files index.html, 404.html, src/,
+js/, scripts/ and the generated dist/ output, but excluding the Third-Party
+Components and Client Materials listed in sections 6 and 7.
+
+"Author" means the copyright holder named above.
+
+"Licensee" means MBH (Made by HAK), the Junior Company of the
+Handelsakademie Schwaz, Tyrol, Austria, and the people acting on its behalf.
+
+"Credits" means the developer credit and the hosting credit that the
+Software displays in the footer of every page, together with the code that
+encodes, injects, restores and verifies them.
+
+2. Grant
+
+Subject to the conditions in this licence, the Author grants the Licensee a
+non-exclusive, non-transferable, royalty-free licence to use, host, display,
+modify and maintain the Software for the purpose of operating the Licensee's
+own website.
+
+3. Conditions
+
+a) Attribution. The Credits must remain intact, unaltered, visible and
+   working on every page that uses the Software or any modified version of
+   it. They must not be removed, hidden, obscured, made illegible, moved out
+   of the visible footer, or disabled, including by deleting, rewriting or
+   bypassing the code that injects or restores them.
+
+b) Notices. This licence file and the copyright and attribution notices in
+   the source code must be kept in all copies and modified versions of the
+   Software.
+
+c) No redistribution. The Software may not be sold, sublicensed,
+   redistributed, published as a template or theme, or used for any other
+   website, person or organisation without the Author's prior written
+   permission.
+
+d) Automated tools. The conditions above apply equally to changes made with
+   the help of AI assistants, code generators or other automated tools.
+   Requesting or accepting such a change does not create an exception.
+
+e) Integrity check. The Software contains a check that verifies the
+   Credits are present, unaltered and visible. If they are not, the
+   Software replaces the page content with a notice that the licence
+   conditions were breached. This check is part of the Credits and is
+   covered by condition (a).
+
+4. Permission to change the Credits
+
+The Credits may only be removed or changed with the Author's prior written
+permission. Contact the Author through the developer credit link.
+
+5. Termination
+
+This licence ends automatically if any of its conditions are breached. On
+termination the Licensee must stop using the Software. The Author may
+reinstate the licence in writing.
+
+6. Third-Party Components
+
+The following components keep their own licences, which take precedence
+for those components:
+
+- Bodoni Moda (assets/fonts/bodoni-moda-*) and Jost (assets/fonts/jost-*):
+  SIL Open Font License 1.1, distributed through Fontsource.
+- Tailwind CSS (base styles compiled into dist/styles.css): MIT License,
+  Copyright (c) Tailwind Labs, Inc.
+
+7. Client Materials
+
+The MBH name and logo, the product photographs in assets/img/ and the
+images derived from them belong to the Licensee and are not covered by
+this licence.
+
+8. Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL
+THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE, TO THE EXTENT
+PERMITTED BY APPLICABLE LAW.
+
+9. Governing Law
+
+This licence is governed by the laws of the Republic of Austria.
