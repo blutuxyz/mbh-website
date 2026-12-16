@@ -6,3 +6,6 @@ node_modules
 Thumbs.db
 Dockerfile
 .dockerignore
+.github
+.codex
+.cursor
