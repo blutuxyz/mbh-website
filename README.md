@@ -30,6 +30,9 @@ The `Dockerfile` builds the CSS and fonts with Node, then serves the static file
 In Coolify, create the application from this repository, set the build pack to **Dockerfile** and the port to **80**.
 Missing paths return `404.html` with a real 404 status.
 
+Pull requests get their own preview deployment (enable *Preview Deployments* on the application and set the
+preview URL template, e.g. `{{pr_id}}-mbh.vaule.cloud`). The preview is removed when the pull request is closed.
+
 ## Licence
 
 Licensed to MBH under the terms in [LICENSE](LICENSE). The footer credits are a condition of the licence
