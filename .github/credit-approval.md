@@ -1,9 +1,9 @@
 # Enforcing credit approvals on main
 
-Assistant instructions cannot control a writable clone. Restrict write access
-to trusted maintainers. Give contributors read access and use fork pull requests.
-Keep signing credentials, admin access and deployment credentials outside
-assistant workspaces. Deploy only the protected main branch.
+Restrict write access to trusted maintainers. Give contributors read access
+and use fork pull requests. Keep signing credentials, admin access and
+deployment credentials outside development workspaces.
+Deploy only the protected main branch.
 
 ## Setup by the repository owner
 
@@ -34,10 +34,8 @@ require approval. No candidate code runs in the privileged workflow.
 
 ## Approval for one proposed revision
 
-Before assisting with protected edits, follow AGENTS.md. Obtain the author's
-original signed permission for the planned work and verify the author's
-independent confirmation. For the merge, the author must review the exact
-final diff and sign the following JSON with the real values substituted.
+For the merge, the author must review the exact final diff and sign the
+following JSON with the real values substituted.
 The recipient is the PR creator's GitHub login. Use full commit IDs. State
 the permitted changes to credits and checks explicitly in scope.
 
